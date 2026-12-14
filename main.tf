@@ -7,9 +7,6 @@ variable "pool" {
   default = []
 }
 
-variable "TFC_WORKSPACE_NAME" {
-  type = string
-}
 variable "tfe_token" {
   type = string
   default = ""
@@ -51,9 +48,8 @@ variable "gitlab_project_name" {
   type = string
   default = ""
 }
-data "tfe_workspace" "test" {
-  name         = var.TFC_WORKSPACE_NAME
-  organization = "CalculQuebec"
+variable "terrakube_workspace_id" {
+  type = string
 }
 
 locals {
@@ -191,7 +187,7 @@ module "openstack" {
   guest_passwd = ""
   hieradata = yamlencode(merge(
   {
-    "profile::slurm::controller::tfe_workspace" = data.tfe_workspace.test.id
+    "profile::slurm::controller::tfe_workspace" = var.terrakube_workspace_id
     "profile::slurm::controller::tfe_token" =  var.tfe_token
     "suffix" = var.suffix
     "cluster_name" = "evolo${var.suffix}"
