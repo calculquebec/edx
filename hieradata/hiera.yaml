@@ -1,4 +1,5 @@
 profile::freeipa::base::ipa_domain: 'int.evolo.calculquebec.cloud'
+profile::base::blacklisted_kernel_modules: ['tls']
 tutor::backup_to_restore:
   date: '2026-02-05'
   path: '/backups/prod/tutor/.local/share/tutor/env/backup/'
